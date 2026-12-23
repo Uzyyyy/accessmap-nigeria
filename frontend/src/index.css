@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #0f172a;
+  --color-primary: #16a34a;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f1f5f9;
+  --color-secondary-foreground: #0f172a;
+  --color-muted: #f1f5f9;
+  --color-muted-foreground: #64748b;
+  --color-border: #e2e8f0;
+  --color-ring: #16a34a;
+}
+
+/* Smooth transitions (subtle, 150-250 ms) */
+@keyframes page-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sheet-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes backdrop-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes menu-down {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-fade {
+  animation: page-fade 200ms ease-out;
+}
+
+.fade-in {
+  animation: fade-in 150ms ease-out;
+}
+
+.sheet-up {
+  animation: sheet-up 200ms ease-out;
+}
+
+.backdrop-fade {
+  animation: backdrop-fade 150ms ease-out;
+}
+
+.menu-down {
+  animation: menu-down 150ms ease-out;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
+}
+
+button:not(:disabled):active,
+a:active {
+  opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-fade,
+  .fade-in,
+  .sheet-up,
+  .backdrop-fade,
+  .menu-down {
+    animation: none !important;
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    transition: none !important;
+  }
+
+  button:not(:disabled):active,
+  a:active {
+    opacity: 1;
+  }
+}
